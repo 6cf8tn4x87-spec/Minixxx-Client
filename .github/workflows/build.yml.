@@ -1,0 +1,18 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q minixx-client.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14 }
+      - run: gradle build --no-daemon
+        working-directory: minixx-client
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minixx-client-jar
+          path: minixx-client/build/libs/*.jar
