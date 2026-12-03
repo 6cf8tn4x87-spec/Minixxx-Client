@@ -6,10 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q minixx-client.zip
+      - run: sed -i 's/loom_version=.*/loom_version=1.14.10/' minixx-client/gradle.properties
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 8.14 }
+        with: { gradle-version: 9.2.0 }
       - run: gradle build --no-daemon
         working-directory: minixx-client
       - uses: actions/upload-artifact@v4
